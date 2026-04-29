@@ -1090,29 +1090,172 @@ body::after {
 }
 .section-label.in-view::after { width: 100%; }
 
-/* ── RESPONSIVE ──────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════════ */
+
+/* ── TABLET (≤1024px) ─────────────────────────────────────── */
 @media (max-width: 1024px) {
-  .hero { grid-template-columns: 0 1fr 0; }
+  /* Hero */
+  .hero { grid-template-columns: 1fr; grid-template-rows: 1fr; }
   .hero-left, .hero-right { display: none; }
-  .hero-card-wrap { height: 90vh; }
-  .story-pin { grid-template-columns: 1fr; }
-  .story-img-side { height: 50vh; position: relative; }
-  .story-text-side { padding: 3rem 2rem; gap: 3rem; }
-  .lifestyle-inner, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-3d-wrap { height: 100vh; }
+
+  /* Story */
+  .story-chapter { grid-template-columns: 1fr; }
+  .sc-img { height: 50vh; }
+  .sc-text { padding: 3rem 2.5rem; }
+
+  /* Lifestyle */
+  .lifestyle-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .ls-imgs { height: 380px; flex-direction: row; }
+
+  /* Features */
   .features-inner { grid-template-columns: 1fr 1fr; }
-  .ls-imgs { height: 400px; }
-  .contact-img-side { height: 400px; }
+
+  /* Contact */
+  .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .contact-img-side { height: 380px; }
 }
 
+/* ── MOBILE (≤768px) ──────────────────────────────────────── */
 @media (max-width: 768px) {
-  .nav { padding: 1.2rem 1.5rem; }
+
+  /* ── Nav ── */
+  .nav { padding: 1rem 1.2rem; }
   .nav-links { display: none; }
-  .products { padding: 5rem 1.5rem; }
-  .products-grid { gap: 1px; }
+  .nav-logo-img { height: 28px; }
+  .nav-logo-wordmark { font-size: 1.2rem; letter-spacing: 3px; }
+  .nav-cart { font-size: 0.6rem; padding: 0.4rem 0.9rem; }
+
+  /* ── Hero ── */
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    min-height: 100svh;
+  }
+  .hero-left, .hero-right { display: none; }
+  .hero-3d-wrap {
+    height: 100svh;
+    width: 100%;
+  }
+  .hero-giant {
+    font-size: clamp(3.5rem, 16vw, 6rem);
+    padding: 0.3rem 0;
+  }
+
+  /* Scale down 3D scene for mobile */
+  .scene {
+    perspective: 500px;
+    padding-bottom: 40px;
+  }
+  .bottle-group {
+    width: 80px; height: 190px;
+    transform-origin: center bottom;
+  }
+  .bottle-body  { width: 68px;  height: 100px; }
+  .bottle-neck  { width: 20px;  height: 26px;  }
+  .bottle-collar{ width: 26px;  height: 7px;   }
+  .bottle-base  { width: 72px;  height: 8px;   }
+  .bottle-label { padding: 1rem 0.5rem; }
+  .bl-brand { font-size: 0.7rem; letter-spacing: 3px; }
+  .bl-tagline { font-size: 0.45rem; }
+
+  /* Rings — smaller on mobile */
+  .r1 { width: 240px; height: 240px; }
+  .r2 { width: 320px; height: 320px; }
+  .r3 { width: 400px; height: 400px; }
+  .r4 { width: 150px; height: 150px; }
+
+  /* Reeds */
+  .reeds { transform: translateX(-50%) scale(0.65); transform-origin: center bottom; }
+
+  /* Hero scroll cue */
+  .hero-scroll-cue { bottom: 1.5rem; font-size: 0.5rem; }
+
+  /* ── Marquee ── */
+  .marquee-track { font-size: 0.55rem; gap: 1.5rem; }
+
+  /* ── Story ── */
+  .story-track { width: 300vw; }
+  .story-chapter {
+    grid-template-columns: 1fr;
+    grid-template-rows: 55vw 1fr;
+  }
+  .sc-img { height: 55vw; }
+  .sc-text {
+    padding: 2rem 1.5rem;
+    justify-content: flex-start;
+  }
+  .sc-text h2 { font-size: clamp(1.8rem, 7vw, 2.5rem); margin-bottom: 1rem; }
+  .sc-text p  { font-size: 0.8rem; }
+
+  /* ── Products ── */
+  .products { padding: 4rem 1rem; }
+  .products-head { margin-bottom: 2.5rem; }
+  .products-title { font-size: clamp(2rem, 9vw, 3rem); }
+  .products-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+  }
+  .p-card-body { padding: 1rem; }
+  .p-name { font-size: 0.9rem; }
+  .p-desc { display: none; }
+  .p-price { font-size: 0.75rem; }
+  .p-btn { font-size: 0.55rem; padding: 0.6rem 0.5rem; }
+
+  /* ── Lifestyle ── */
+  .lifestyle { padding: 4rem 1.2rem; }
+  .lifestyle-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .ls-imgs {
+    height: 280px;
+    flex-direction: row;
+    gap: 6px;
+  }
+  .ls-img.a, .ls-img.b { flex: 1; height: 100%; }
+  .ls-text h2 { font-size: clamp(2rem, 8vw, 3rem); }
+  .ls-stats { gap: 1.5rem; flex-wrap: wrap; }
+  .ls-num { font-size: 2.2rem; }
+
+  /* ── Features ── */
+  .features { padding: 3rem 1.2rem; }
+  .features-inner { grid-template-columns: 1fr 1fr; }
+  .f-item {
+    padding: 1.8rem 1.2rem;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .f-item:nth-child(odd) { border-right: 1px solid var(--border); }
+  .f-item h3 { font-size: 1.1rem; }
+
+  /* ── Contact ── */
+  .contact { padding: 4rem 1.2rem; }
+  .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .contact-img-side { height: 260px; }
+  .contact-form-side h2 { font-size: clamp(2rem, 8vw, 3rem); }
+
+  /* ── Footer ── */
+  .footer { padding: 3rem 1.2rem; }
+  .footer-inner { flex-direction: column; gap: 1.2rem; text-align: center; }
+  .footer-logo { font-size: 2rem; }
+  .footer-socials { gap: 1.5rem; }
+
+  /* ── Modals ── */
+  .cart-modal { width: 100%; border-left: none; }
+  .checkout-modal .modal-inner,
+  .success-modal .modal-inner { width: 92vw; }
+
+  /* ── Chat ── */
+  .chat-widget { bottom: 1.2rem; right: 1rem; }
+  .chat-box { width: 92vw; right: -0.5rem; height: 380px; }
+  .chat-toggle { font-size: 0.6rem; padding: 0.7rem 1.2rem; }
+}
+
+/* ── SMALL MOBILE (≤390px) ────────────────────────────────── */
+@media (max-width: 390px) {
+  .products-grid { grid-template-columns: 1fr; }
+  .hero-giant { font-size: 14vw; }
   .features-inner { grid-template-columns: 1fr; }
-  .f-item { border-right: none; border-bottom: 1px solid var(--border); }
-  .cart-modal { width: 100%; }
-  .chat-box { width: 90vw; right: -0.5rem; }
-  .footer-inner { flex-direction: column; gap: 1.5rem; text-align: center; }
-  .hero-giant { font-size: 18vw; }
+  .f-item { border-right: none; }
+  .f-item:nth-child(odd) { border-right: none; }
 }
