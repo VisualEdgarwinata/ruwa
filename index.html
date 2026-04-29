@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruwa - Ruang Jiwa Anda</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- VanillaTilt for 3D hover -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Ruwa</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#products">Produk</a></li>
+                <li><a href="#testimonials">Review</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <div class="cart-icon-wrapper">
+                <button class="cart-icon" id="cartBtn">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Ruwa</h1>
+                <p class="hero-subtitle">Ruang Jiwa Anda</p>
+                <p class="hero-description">Hadirkan ketenangan dan keindahan dalam setiap momen dengan aroma yang memikat</p>
+                <a href="#products" class="cta-button">Jelajahi Koleksi</a>
+            </div>
+            <div class="hero-image">
+                <div class="image-placeholder">
+                    <svg viewBox="0 0 200 300" class="placeholder-svg">
+                        <rect width="200" height="300" fill="#f0e6d2" rx="20"/>
+                        <ellipse cx="100" cy="80" rx="40" ry="50" fill="#d4a574" opacity="0.6"/>
+                        <circle cx="100" cy="150" r="35" fill="#8b6f47" opacity="0.4"/>
+                        <line x1="95" y1="100" x2="95" y2="180" stroke="#8b6f47" stroke-width="3" opacity="0.5"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="floating-elements">
+            <div class="float-element float-1">✨</div>
+            <div class="float-element float-2">🌿</div>
+            <div class="float-element float-3">✨</div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="section-header">
+            <h2>Koleksi Ruwa</h2>
+            <p>Setiap aroma adalah cerita untuk jiwa Anda</p>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be loaded here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="section-header">
+            <h2>Apa Kata Pelanggan</h2>
+            <p>Pengalaman nyata dari komunitas Ruwa</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Aroma Ruwa benar-benar mengubah suasana rumah saya. Setiap hari saya menanti untuk menyalakan diffuser ini."</p>
+                <p class="testimonial-author">- Sarah M.</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Kualitas terbaik yang pernah saya temukan. Aromanya tahan lama dan tidak membuat sakit kepala."</p>
+                <p class="testimonial-author">- Budi R.</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Packaging-nya cantik, aromanya enak, customer service-nya responsif. Sangat puas dengan pembelian saya!"</p>
+                <p class="testimonial-author">- Dina K.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="section-header">
+            <h2>Mengapa Pilih Ruwa?</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌿</div>
+                <h3>100% Natural</h3>
+                <p>Bahan pilihan alami tanpa bahan kimia berbahaya</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Handcrafted</h3>
+                <p>Dibuat dengan cinta dan perhatian detail</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>Tahan Lama</h3>
+                <p>Aroma bertahan hingga 8 minggu</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Ramah Lingkungan</h3>
+                <p>Kemasan dapat didaur ulang 100%</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2>Dapatkan Penawaran Eksklusif</h2>
+            <p>Berlangganan untuk mendapat diskon spesial dan update produk terbaru</p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Email Anda" required>
+                <button type="submit" class="newsletter-button">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-container">
+            <h2>Hubungi Kami</h2>
+            <p>Punya pertanyaan? Kami siap membantu</p>
+            <form class="contact-form" id="contactForm">
+                <input type="text" placeholder="Nama Anda" required>
+                <input type="email" placeholder="Email Anda" required>
+                <textarea placeholder="Pesan Anda" rows="5" required></textarea>
+                <button type="submit" class="submit-button">Kirim Pesan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Ruwa - Ruang Jiwa. Semua hak dilindungi.</p>
+            <div class="social-links">
+                <a href="#" class="social-icon">Instagram</a>
+                <a href="#" class="social-icon">TikTok</a>
+                <a href="#" class="social-icon">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chat Widget (Ruwa Assistant) -->
+    <div class="chat-widget" id="chatWidget">
+        <button class="chat-toggle" id="chatToggle">
+            <span class="chat-toggle-icon">✨</span>
+            <span class="chat-toggle-label">Tanya Ruwa</span>
+        </button>
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">
+                <div class="chat-avatar">🌿</div>
+                <div class="chat-header-info">
+                    <h4>Ruwa Assistant</h4>
+                    <span class="chat-status">● Online</span>
+                </div>
+                <button class="chat-close" id="chatClose">✕</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message bot">
+                    <div class="message-bubble">
+                        Halo! Saya asisten Ruwa 🌿<br>
+                        Saya siap membantu Anda menemukan aroma yang tepat untuk jiwa Anda.<br><br>
+                        Apa yang bisa saya bantu?
+                    </div>
+                </div>
+                <div class="chat-suggestions">
+                    <button class="suggestion-btn" onclick="sendSuggestion('Rekomendasikan aroma untuk relaksasi')">🌸 Aroma relaksasi</button>
+                    <button class="suggestion-btn" onclick="sendSuggestion('Tampilkan semua produk')">🛍️ Lihat produk</button>
+                    <button class="suggestion-btn" onclick="sendSuggestion('Berapa harganya?')">💰 Info harga</button>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Tanya sesuatu..." />
+                <button class="chat-send" id="chatSend">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Keranjang Belanja</h2>
+                <button class="close-cart" id="closeCartBtn">✕</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart">Keranjang Anda kosong</p>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">Rp 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Ongkir:</span>
+                    <span id="shipping">Rp 0</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">Rp 0</span>
+                </div>
+                <button class="checkout-button" id="checkoutBtn">Lanjut ke Pembayaran</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <h2>Checkout</h2>
+                <button class="close-checkout" id="closeCheckoutBtn">✕</button>
+            </div>
+            <form class="checkout-form" id="checkoutForm">
+                <div class="form-section">
+                    <h3>Data Pengiriman</h3>
+                    <input type="text" placeholder="Nama Lengkap" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="Nomor Telepon" required>
+                    <textarea placeholder="Alamat Lengkap" rows="3" required></textarea>
+                </div>
+                <div class="form-section">
+                    <h3>Metode Pembayaran</h3>
+                    <select required>
+                        <option>Pilih Metode</option>
+                        <option>Transfer Bank</option>
+                        <option>E-wallet (GCash/Dana)</option>
+                        <option>Kartu Kredit</option>
+                    </select>
+                </div>
+                <div class="checkout-summary">
+                    <p><strong>Total Pembayaran:</strong> <span id="checkoutTotal">Rp 0</span></p>
+                </div>
+                <button type="submit" class="pay-button">Konfirmasi Pemesanan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✅</div>
+            <h2>Pesanan Berhasil!</h2>
+            <p>Terima kasih telah berbelanja di Ruwa. Kami akan segera memproses pesanan Anda.</p>
+            <p class="order-number">Nomor Pesanan: <strong id="orderNumber">#RW0000</strong></p>
+            <button class="success-button" id="backToHomeBtn">Kembali ke Beranda</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

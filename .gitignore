@@ -1,0 +1,14 @@
+# System
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Node (jika ada)
+node_modules/
+
+# Claude
+.claude/
+agent/
