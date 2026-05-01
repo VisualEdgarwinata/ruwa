@@ -12,3 +12,7 @@ node_modules/
 # Claude
 .claude/
 agent/
+
+# Local folders
+WEB/
+RUWA BIS_DEV/
