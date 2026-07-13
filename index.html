@@ -4,337 +4,263 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RUWA — Ruang Jiwa</title>
+  <meta name="description" content="Ruwa adalah reed diffuser premium dari bahan alami. Hadirkan ketenangan dalam ruang Anda." />
+  <link rel="icon" type="image/png" href="img/logo-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style-v2.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="script-v2.js" defer></script>
+  <link rel="stylesheet" href="style-v3.css" />
+  <script src="script-v3.js" defer></script>
 </head>
 <body>
 
-  <!-- ══ PRELOADER ════════════════════════════════════════════ -->
-  <div class="preloader" id="preloader">
-    <div class="pre-logo-mark">
-      <img src="img/logo.png?v=2" alt="" />
-    </div>
-    <div class="pre-wordmark">RUWA</div>
-    <div class="pre-tagline">Ruang Jiwa</div>
-    <div class="pre-bar"><div class="pre-fill" id="preFill"></div></div>
-  </div>
-
-  <!-- Scroll progress bar -->
-  <div class="scroll-bar"></div>
-
-  <!-- Custom cursor -->
-  <div class="cur" id="cur"></div>
-  <div class="cur-dot" id="curDot"></div>
-
   <!-- ══ NAV ══════════════════════════════════════════════ -->
   <nav class="nav" id="nav">
-    <a href="#intro" class="nav-logo">
-      <img src="img/logo.png?v=2" alt="RUWA" class="nav-logo-img" />
-      <span class="nav-logo-wordmark">RUWA</span>
+    <a href="#top" class="nav-logo">
+      <img src="img/logo-mark.png" alt="" class="nav-logo-img" />
+      <img src="img/logo-word.png" alt="RUWA" class="nav-logo-word" />
     </a>
     <ul class="nav-links">
-      <li><a href="#intro">INTRO</a></li>
-      <li><a href="#story">CERITA</a></li>
-      <li><a href="#products">PRODUK</a></li>
-      <li><a href="#contact">HUBUNGI</a></li>
+      <li><a href="#koleksi">KOLEKSI</a></li>
+      <li><a href="#filosofi">FILOSOFI</a></li>
+      <li><a href="#cerita">CERITA</a></li>
+      <li><a href="#hubungi">HUBUNGI</a></li>
     </ul>
     <button class="nav-cart" id="cartBtn">
       KERANJANG <span class="cart-badge" id="cartBadge">0</span>
     </button>
   </nav>
 
-  <!-- ══ HERO ══════════════════════════════════════════════ -->
-  <section id="intro" class="hero">
-
-    <div class="hero-left">
-      <span class="hero-label">REED DIFFUSER</span>
-      <p class="hero-sub">Hadirkan<br><em>ketenangan</em><br>dalam setiap<br>momen</p>
+  <!-- ══ HERO ═════════════════════════════════════════════ -->
+  <header class="hero" id="top">
+    <div class="hero-bg">
+      <img src="img/hero.png" alt="Ruwa reed diffuser di atas batu alam" id="heroImg" />
     </div>
-
-    <div class="hero-3d-wrap" id="heroCard">
-      <h1 class="hero-giant top">RUANG</h1>
-
-      <!-- 3D Scene -->
-      <div class="scene" id="scene3d">
-        <!-- Ambient rings -->
-        <div class="ring r1"></div>
-        <div class="ring r2"></div>
-        <div class="ring r3"></div>
-        <div class="ring r4"></div>
-
-        <!-- Bottle group: rotates on mouse -->
-        <div class="bottle-group" id="bottleGroup">
-          <!-- Bottle: realistic reed diffuser shape -->
-          <div class="bottle">
-            <div class="bottle-neck"></div>
-            <div class="bottle-collar"></div>
-            <div class="bottle-body">
-              <div class="bottle-label">
-                <span class="bl-brand">RUWA</span>
-                <span class="bl-tagline">Ruang Jiwa</span>
-              </div>
-            </div>
-            <div class="bottle-base"></div>
-          </div>
-          <!-- Reed sticks -->
-          <div class="reeds">
-            <div class="reed rd1"></div><div class="reed rd2"></div>
-            <div class="reed rd3"></div><div class="reed rd4"></div>
-            <div class="reed rd5"></div><div class="reed rd6"></div>
-            <div class="reed rd7"></div>
-          </div>
-          <!-- Smoke particles -->
-          <div class="smokes">
-            <div class="smoke sm1"></div><div class="smoke sm2"></div>
-            <div class="smoke sm3"></div><div class="smoke sm4"></div>
-          </div>
-        </div>
-
-        <!-- Ground glow -->
-        <div class="scene-glow"></div>
+    <div class="hero-content">
+      <p class="hero-label">REED DIFFUSER — ESSENCE OF CALM</p>
+      <h1>Ruang untuk<br /><em>jiwa</em> yang tenang</h1>
+      <div class="hero-actions">
+        <a href="#koleksi"><button class="btn-solid">JELAJAHI KOLEKSI</button></a>
+        <a href="#filosofi"><button class="btn-ghost">FILOSOFI KAMI</button></a>
       </div>
-
-      <h1 class="hero-giant bottom">JIWA</h1>
     </div>
+    <span class="hero-scroll">GULIR</span>
+  </header>
 
-    <div class="hero-right">
-      <span class="hero-label">EST. 2024</span>
-      <p class="hero-sub-r">Handcrafted<br>with love</p>
-    </div>
-
-    <!-- Circle wipe overlay — expands from bottle on scroll -->
-    <div class="hero-veil" id="heroVeil"></div>
-
-    <div class="hero-scroll-cue">
-      <span>GULIR UNTUK MELANJUTKAN</span>
-      <div class="scroll-chevron"></div>
-    </div>
-
+  <!-- ══ MANIFESTO ════════════════════════════════════════ -->
+  <section class="manifesto" id="filosofi">
+    <span class="section-label">RUANG JIWA</span>
+    <p class="reveal">
+      Kami percaya setiap orang berhak memiliki ruang pribadi yang tenang —
+      <em>sebuah pelarian kecil</em> di tengah hari yang panjang.
+      Ruwa hadir untuk mengubah ruangan Anda menjadi tempat jiwa beristirahat.
+    </p>
   </section>
 
-  <!-- ══ MARQUEE ══════════════════════════════════════════════ -->
-  <div class="marquee-wrap">
-    <div class="marquee-track">
-      <span>REED DIFFUSER</span><span class="m-dot">✦</span>
-      <span>RUANG JIWA</span><span class="m-dot">✦</span>
-      <span>HANDCRAFTED</span><span class="m-dot">✦</span>
-      <span>100% NATURAL</span><span class="m-dot">✦</span>
-      <span>EST. 2024</span><span class="m-dot">✦</span>
-      <span>REED DIFFUSER</span><span class="m-dot">✦</span>
-      <span>RUANG JIWA</span><span class="m-dot">✦</span>
-      <span>HANDCRAFTED</span><span class="m-dot">✦</span>
-      <span>100% NATURAL</span><span class="m-dot">✦</span>
-      <span>EST. 2024</span><span class="m-dot">✦</span>
-    </div>
-  </div>
-
-  <!-- ══ STORY ═════════════════════════════════════════════ -->
-  <section id="story" class="story">
-    <div class="story-track" id="storyTrack">
-
-    <!-- Block 1 -->
-    <div class="story-chapter" id="sc0">
-      <div class="sc-img"><img src="img/p4.png" alt="Ruwa lifestyle" /></div>
-      <div class="sc-text">
-        <span class="s-num">01</span>
-        <h2>Ruwa adalah<br><em>Ruang Jiwa</em><br>Anda</h2>
-        <p>Kami percaya setiap orang berhak memiliki ruang pribadi yang tenang — sebuah pelarian kecil di tengah hari yang panjang.</p>
-      </div>
-    </div>
-
-    <!-- Block 2 -->
-    <div class="story-chapter" id="sc1">
-      <div class="sc-img"><img src="img/p2.png" alt="Ruwa interior" /></div>
-      <div class="sc-text">
-        <span class="s-num">02</span>
-        <h2>Bahan<br><em>Pilihan</em><br>Terbaik</h2>
-        <p>Setiap botol Ruwa dibuat dari minyak esensial murni tanpa bahan kimia berbahaya — karena alam tahu cara terbaik menyentuh jiwa.</p>
-      </div>
-    </div>
-
-    <!-- Block 3 -->
-    <div class="story-chapter" id="sc2">
-      <div class="sc-img"><img src="img/p1.png" alt="Ruwa produk" /></div>
-      <div class="sc-text">
-        <span class="s-num">03</span>
-        <h2>Dibuat<br><em>dengan</em><br>Cinta</h2>
-        <p>Setiap unit dikerjakan tangan dengan perhatian penuh — dari komposisi aroma hingga kemasan yang dapat didaur ulang.</p>
-      </div>
-    </div>
-
-    </div><!-- /story-track -->
-  </section>
-
-  <!-- ══ PRODUCTS ═══════════════════════════════════════════ -->
-  <section id="products" class="products">
-    <div class="products-head">
-      <span class="section-label">KOLEKSI RUWA</span>
-      <h2 class="products-title">Temukan<br><em>Aroma Anda</em></h2>
+  <!-- ══ COLLECTION ═══════════════════════════════════════ -->
+  <section class="collection" id="koleksi">
+    <div class="collection-head">
+      <h2 class="reveal">Koleksi <em>aroma</em> pilihan</h2>
+      <p class="collection-note reveal">Diracik dari bahan 100% alami, setiap aroma dirancang untuk suasana yang berbeda.</p>
     </div>
     <div class="products-grid" id="productsGrid"></div>
   </section>
 
-  <!-- ══ LIFESTYLE ══════════════════════════════════════════ -->
-  <section class="lifestyle">
-    <div class="lifestyle-inner">
-      <div class="ls-imgs">
-        <img src="img/p6.png" alt="Ruwa styling" class="ls-img a" />
-        <img src="img/p2.png" alt="Ruwa interior" class="ls-img b" />
-      </div>
-      <div class="ls-text">
-        <span class="section-label">FILOSOFI</span>
-        <h2>Setiap tetes<br>membawa<br><em>makna</em></h2>
-        <p>Ruwa bukan sekadar aroma — ia adalah pengingat untuk berhenti sejenak, menghirup, dan kembali hadir sepenuhnya.</p>
-        <div class="ls-stats">
-          <div class="ls-stat">
-            <span class="ls-num" data-target="8">0</span><span class="ls-unit"> minggu</span>
-            <small>ketahanan aroma</small>
+  <!-- ══ ATMOSPHERE ═══════════════════════════════════════ -->
+  <section class="atmosphere">
+    <div class="atmosphere-bg">
+      <img src="img/interior.png" alt="Interior tenang dengan cahaya alami" id="atmosImg" />
+    </div>
+    <div class="atmosphere-content">
+      <span class="section-label">SUASANA</span>
+      <h2 class="reveal">Aroma yang <em>mengisi</em> ruang, menenangkan pikiran</h2>
+      <p class="reveal">
+        Setetes demi setetes, minyak esensial menguap melalui reed rotan alami —
+        tanpa api, tanpa listrik. Hanya keheningan yang bekerja perlahan,
+        mengubah udara menjadi ketenangan.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ CRAFT ════════════════════════════════════════════ -->
+  <section class="craft" id="cerita">
+    <div class="craft-img reveal-img">
+      <img src="img/detail.png" alt="Detail botol kaca amber Ruwa" />
+    </div>
+    <div class="craft-text">
+      <span class="section-label">CERITA KAMI</span>
+      <h2 class="reveal">Dibuat <em>perlahan</em>, dengan penuh kesadaran</h2>
+      <p class="reveal">
+        Setiap botol Ruwa melewati proses yang tidak terburu-buru. Dari pemilihan
+        minyak esensial murni, kaca amber yang melindungi kemurnian aroma, hingga
+        reed rotan pilihan — semua dikerjakan dengan standar yang kami pegang teguh.
+      </p>
+      <div class="craft-list">
+        <div class="craft-item reveal">
+          <span class="craft-n">01</span>
+          <div>
+            <h4>Bahan Alami Murni</h4>
+            <p>Minyak esensial tanpa campuran sintetis, aman untuk keluarga.</p>
           </div>
-          <div class="ls-stat">
-            <span class="ls-num" data-target="100">0</span><span class="ls-unit">%</span>
-            <small>bahan natural</small>
+        </div>
+        <div class="craft-item reveal">
+          <span class="craft-n">02</span>
+          <div>
+            <h4>Kaca Amber Pelindung</h4>
+            <p>Menjaga kualitas aroma dari paparan cahaya berlebih.</p>
           </div>
-          <div class="ls-stat">
-            <span class="ls-num" data-target="4">0</span><span class="ls-unit"> varian</span>
-            <small>koleksi eksklusif</small>
+        </div>
+        <div class="craft-item reveal">
+          <span class="craft-n">03</span>
+          <div>
+            <h4>Tahan Hingga 3 Bulan</h4>
+            <p>Aroma konsisten yang menemani ruang Anda setiap hari.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ══ FEATURES ════════════════════════════════════════════ -->
-  <section class="features">
-    <div class="features-inner">
-      <div class="f-item"><span class="f-n">01</span><h3>BAHAN 100%<br>NATURAL</h3><p>Tanpa bahan kimia berbahaya</p></div>
-      <div class="f-item"><span class="f-n">02</span><h3>HAND<br>CRAFTED</h3><p>Dibuat dengan cinta dan perhatian</p></div>
-      <div class="f-item"><span class="f-n">03</span><h3>TAHAN<br>LAMA</h3><p>Hingga 8 minggu tanpa henti</p></div>
-      <div class="f-item"><span class="f-n">04</span><h3>RAMAH<br>LINGKUNGAN</h3><p>Kemasan dapat didaur ulang</p></div>
+  <!-- ══ BANNER ═══════════════════════════════════════════ -->
+  <section class="banner">
+    <img src="img/floating.png" alt="Ruwa reed diffuser dengan komposisi artistik" id="bannerImg" />
+    <p class="banner-quote">"Ketenangan bukan kemewahan.<br />Ia adalah kebutuhan."</p>
+  </section>
+
+  <!-- ══ CONTACT ══════════════════════════════════════════ -->
+  <section class="contact" id="hubungi">
+    <div class="contact-img-side reveal-img">
+      <img src="img/lifestyle.png" alt="Ruwa di rak interior bergaya hangat" />
+    </div>
+    <div class="contact-form-side">
+      <span class="section-label">HUBUNGI KAMI</span>
+      <h2 class="reveal">Mari <em>berbincang</em></h2>
+      <p class="reveal">Punya pertanyaan tentang produk, pemesanan khusus, atau kerja sama? Kirimkan pesan Anda.</p>
+      <form id="contactForm">
+        <div class="form-field">
+          <label for="cfName">Nama</label>
+          <input type="text" id="cfName" required />
+        </div>
+        <div class="form-field">
+          <label for="cfEmail">Email</label>
+          <input type="email" id="cfEmail" required />
+        </div>
+        <div class="form-field">
+          <label for="cfMsg">Pesan</label>
+          <textarea id="cfMsg" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn-ink">KIRIM PESAN</button>
+      </form>
+      <div class="contact-meta">
+        <div>
+          <h5>Email</h5>
+          <p>halo@ruwa.id</p>
+        </div>
+        <div>
+          <h5>Instagram</h5>
+          <p>@ruwa.id</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ══ CONTACT ════════════════════════════════════════════ -->
-  <section id="contact" class="contact">
-    <div class="contact-inner">
-      <div class="contact-img-side">
-        <img src="img/p5.png" alt="Ruwa close up" class="contact-img" />
-      </div>
-      <div class="contact-form-side">
-        <span class="section-label">HUBUNGI KAMI</span>
-        <h2>Ada<br><em>pertanyaan?</em></h2>
-        <form id="contactForm" class="c-form">
-          <div class="c-field"><input type="text" placeholder="Nama" required /></div>
-          <div class="c-field"><input type="email" placeholder="Email" required /></div>
-          <div class="c-field"><textarea rows="4" placeholder="Pesan" required></textarea></div>
-          <button type="submit" class="btn-outline">KIRIM PESAN</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ FOOTER ════════════════════════════════════════════ -->
+  <!-- ══ FOOTER ═══════════════════════════════════════════ -->
   <footer class="footer">
     <div class="footer-inner">
-      <span class="footer-logo">RUWA</span>
-      <p>© 2024 RUWA — Ruang Jiwa. Semua hak dilindungi.</p>
-      <div class="footer-socials">
-        <a href="#">Instagram</a>
-        <a href="#">TikTok</a>
-        <a href="#">WhatsApp</a>
-      </div>
+      <img src="img/logo-mark.png" alt="" class="footer-mark" />
+      <img src="img/logo-word.png" alt="RUWA" class="footer-word" />
+      <p class="footer-tag">Ruang Jiwa</p>
+      <ul class="footer-links">
+        <li><a href="#koleksi">KOLEKSI</a></li>
+        <li><a href="#filosofi">FILOSOFI</a></li>
+        <li><a href="#cerita">CERITA</a></li>
+        <li><a href="#hubungi">HUBUNGI</a></li>
+      </ul>
+      <p class="footer-copy">© 2026 RUWA. Seluruh hak cipta dilindungi.</p>
     </div>
   </footer>
 
-  <!-- ══ CART MODAL ════════════════════════════════════════ -->
-  <div class="modal cart-modal" id="cartModal">
-    <div class="modal-inner">
-      <div class="modal-head">
-        <h3>KERANJANG</h3>
-        <button class="modal-close" id="closeCart">✕</button>
+  <!-- ══ BACKDROP ═════════════════════════════════════════ -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- ══ CART MODAL ═══════════════════════════════════════ -->
+  <div class="modal" id="cartModal">
+    <div class="modal-head">
+      <h3>Keranjang</h3>
+      <button class="modal-close" id="closeCart">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="cartItems"></div>
+      <div class="cart-totals">
+        <div class="ct-row"><span>Subtotal</span><span id="cartSubtotal">Rp 0</span></div>
+        <div class="ct-row"><span>Pengiriman</span><span id="cartShipping">Rp 0</span></div>
+        <div class="ct-row total"><span>Total</span><span id="cartTotal">Rp 0</span></div>
       </div>
-      <div class="cart-items" id="cartItems">
-        <p class="cart-empty">Keranjang Anda kosong</p>
-      </div>
-      <div class="cart-foot">
-        <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">Rp 0</span></div>
-        <div class="cart-row"><span>Ongkir</span><span id="cartShipping">Rp 0</span></div>
-        <div class="cart-row cart-total-row"><span>Total</span><span id="cartTotal">Rp 0</span></div>
-        <button class="btn-gold" id="checkoutBtn">LANJUT KE PEMBAYARAN</button>
-      </div>
+      <button class="btn-ink" id="checkoutBtn">LANJUT KE PEMBAYARAN</button>
     </div>
   </div>
 
   <!-- ══ CHECKOUT MODAL ═══════════════════════════════════ -->
-  <div class="modal checkout-modal" id="checkoutModal">
-    <div class="modal-inner">
-      <div class="modal-head">
-        <h3>CHECKOUT</h3>
-        <button class="modal-close" id="closeCheckout">✕</button>
-      </div>
-      <form id="checkoutForm" class="c-form">
-        <div class="c-field"><input type="text" placeholder="Nama Lengkap" required /></div>
-        <div class="c-field"><input type="email" placeholder="Email" required /></div>
-        <div class="c-field"><input type="tel" placeholder="Nomor Telepon" required /></div>
-        <div class="c-field"><textarea rows="3" placeholder="Alamat Lengkap" required></textarea></div>
-        <div class="c-field">
-          <select required>
-            <option value="">Pilih Metode Pembayaran</option>
-            <option>Transfer Bank</option>
-            <option>E-wallet (GoPay / Dana)</option>
-            <option>Kartu Kredit</option>
-          </select>
+  <div class="modal" id="checkoutModal">
+    <div class="modal-head">
+      <h3>Pengiriman</h3>
+      <button class="modal-close" id="closeCheckout">×</button>
+    </div>
+    <div class="modal-body">
+      <form class="checkout-form" id="checkoutForm">
+        <div class="form-field">
+          <label for="coName">Nama Lengkap</label>
+          <input type="text" id="coName" required />
+        </div>
+        <div class="form-field">
+          <label for="coPhone">No. WhatsApp</label>
+          <input type="tel" id="coPhone" required />
+        </div>
+        <div class="form-field">
+          <label for="coAddress">Alamat Lengkap</label>
+          <textarea id="coAddress" rows="3" required></textarea>
         </div>
         <div class="checkout-total-line">
           <span>Total Pembayaran</span>
           <strong id="checkoutTotal">Rp 0</strong>
         </div>
-        <button type="submit" class="btn-gold">KONFIRMASI PEMESANAN</button>
+        <button type="submit" class="btn-ink">BUAT PESANAN</button>
       </form>
     </div>
   </div>
 
-  <!-- ══ SUCCESS MODAL ═════════════════════════════════════  -->
-  <div class="modal success-modal" id="successModal">
-    <div class="modal-inner success-inner">
-      <div class="success-check">✓</div>
-      <h3>PESANAN BERHASIL</h3>
-      <p>Terima kasih telah berbelanja di Ruwa.</p>
-      <p class="order-num">Nomor Pesanan: <strong id="orderNumber">#RW0000</strong></p>
-      <button class="btn-gold" id="backHome">KEMBALI KE BERANDA</button>
+  <!-- ══ SUCCESS MODAL ════════════════════════════════════ -->
+  <div class="modal" id="successModal">
+    <div class="success-body">
+      <div class="success-icon">✓</div>
+      <h3>Pesanan Diterima</h3>
+      <p>Nomor pesanan Anda: <strong id="orderNumber">#RW0000</strong></p>
+      <p>Tim kami akan menghubungi Anda melalui WhatsApp untuk konfirmasi pembayaran.</p>
+      <button class="btn-ink" id="backHome">KEMBALI KE BERANDA</button>
     </div>
   </div>
 
-  <!-- ══ CHAT ══════════════════════════════════════════════ -->
+  <!-- ══ CHAT WIDGET ══════════════════════════════════════ -->
   <div class="chat-widget" id="chatWidget">
-    <button class="chat-toggle" id="chatToggle">✦ TANYA RUWA</button>
     <div class="chat-box" id="chatBox">
       <div class="chat-head">
-        <span>RUWA ASSISTANT</span>
-        <button class="chat-close" id="chatClose">✕</button>
+        <h4>Tanya Ruwa</h4>
+        <button class="chat-close" id="chatClose">×</button>
       </div>
       <div class="chat-msgs" id="chatMsgs">
-        <div class="msg bot">
-          <div class="msg-bubble">Halo! Saya asisten Ruwa 🌿<br>Apa yang bisa saya bantu?</div>
-        </div>
-        <div class="chat-chips">
-          <button onclick="sendSuggestion('Rekomendasikan aroma relaksasi')">🌸 Aroma relaksasi</button>
-          <button onclick="sendSuggestion('Tampilkan semua produk')">🛍️ Lihat produk</button>
-          <button onclick="sendSuggestion('Berapa harganya?')">💰 Info harga</button>
-        </div>
+        <div class="msg bot"><div class="msg-bubble">Halo! Saya asisten Ruwa. Ada yang bisa saya bantu tentang aroma atau produk kami?</div></div>
+      </div>
+      <div class="chat-suggests">
+        <button onclick="sendSuggestion('Rekomendasi untuk relaksasi')">Relaksasi</button>
+        <button onclick="sendSuggestion('Lihat semua produk')">Produk</button>
+        <button onclick="sendSuggestion('Berapa harga produknya?')">Harga</button>
       </div>
       <div class="chat-input-row">
-        <input type="text" id="chatInput" placeholder="Tanya sesuatu..." />
-        <button id="chatSend">➤</button>
+        <input type="text" id="chatInput" placeholder="Tulis pesan..." />
+        <button id="chatSend">KIRIM</button>
       </div>
     </div>
+    <button class="chat-toggle" id="chatToggle">✦ TANYA RUWA</button>
   </div>
-
-  <!-- Backdrop -->
-  <div class="backdrop" id="backdrop"></div>
 
 </body>
 </html>
